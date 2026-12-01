@@ -1,0 +1,45 @@
+odontocare-project/
+│
+├── 📁 service-usuarios/    # Microservicio 1: Auth y Administración (Pacientes, Doctores, Centros, Usuarios)
+│   ├── 📁 app/
+│   │   ├── __init__.py           # Fábrica de Flask (create_app)
+│   │   ├── 📁 blueprints/
+│   │   │   ├── __init__.py
+│   │   │   ├── auth_bp.py        # Login, generación de JWT
+│   │   │   └── admin_bp.py       # CRUD de Pacientes, Doctores, Centros y Usuarios
+│   │   ├── 📁 models/
+│   │   │   ├── __init__.py
+│   │   │   └── models.py         # Modelos SQLAlchemy: Usuario, Paciente, Doctor, Centro
+│   │   └── 📁 utils/
+│   │       └── decorators.py     # Decoradores para verificar token y roles (Admin, etc.)
+│   ├── 📁instance/
+│   │   └── database.db           # Base de datos SQLite local (para desarrollo)
+|   └── app.py                    # Arranca el servidor
+│   
+├── 📁 service-citas/             # Microservicio 2: Gestión Operativa de Citas Médicas
+│   ├── 📁 app/
+│   │   ├── __init__.py           # Fábrica de Flask
+│   │   ├── 📁 blueprints/
+│   │   │   ├── __init__.py
+│   │   │   └── citas_bp.py       # Agendar, listar, cancelar y validar reglas de negocio
+│   │   ├── 📁 models/
+│   │   │   ├── __init__.py
+│   │   │   └── models.py         # Modelo SQLAlchemy: Cita (valida contra endpoints externos)
+│   │   └── 📁 services/
+│   │       └── api_client.py     # Cliente HTTP interno para consultar al Servicio de Usuarios
+│   ├── 📁instance/
+│   │   └── citas.db              # Base de datos SQLite local (aislada del microservicio 1)
+|   └── app.py                    # Arranca el servidor
+│
+├── 📁 client-tkinter/            # Cliente Gráfico (Tkinter) + Script de carga inicial
+│   ├── 📁 assets/                # Imágenes, iconos (opcional)
+│   ├── 📁 views/                 # Pantallas de la app de escritorio (Login, Admin, Citas)
+│   │   ├── __init__.py
+│   │   ├── login_window.py       # Ventana de Autenticación
+│   │   ├── admin_window.py       # Panel de control (crear doctores, centros, pacientes)
+│   │   └── citas_window.py       # Agenda y creación/cancelación de citas
+│   ├── client.py                   # Punto de entrada de la aplicación Tkinter
+├── carga_inicial.py          # Script automatizado (lee datos.csv y puebla el sistema vía API)   
+├── datos.csv                 # Archivo de prueba con datos ficticios
+├── requirements.txt
+└── README.md                     # Instrucciones generales del proyecto 

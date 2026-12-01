@@ -1,0 +1,4 @@
+fecha,motivo,estado,id_paciente,id_doctor,id_centro,id_usuario_registro
+2026-06-15 10:00,Revisión general y limpieza,PENDIENTE,1,1,1,1
+2026-06-16 11:30,Dolor en molar superior,PENDIENTE,2,1,1,1
+2026-06-17 09:15,Revisión de ortodoncia,CONFIRMADA,1,2,1,1
