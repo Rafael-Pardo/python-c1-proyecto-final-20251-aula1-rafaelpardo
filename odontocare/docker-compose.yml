@@ -1,0 +1,43 @@
+services:
+  service-usuarios:
+    build:
+      context: .
+      dockerfile: service-usuarios/Dockerfile
+    container_name: odontocare-usuarios
+    ports:
+      - "5001:5001"
+    environment:
+      - PORT=5001
+      - JWT_SECRET_KEY=clave_super_secreta_odontocare_2026
+    volumes:
+      - usuarios_data:/app/instance
+    networks:
+      - odontocare-net
+    restart: unless-stopped
+
+  service-citas:
+    build:
+      context: .
+      dockerfile: service-citas/Dockerfile
+    container_name: odontocare-citas
+    ports:
+      - "5002:5002"
+    environment:
+      - PORT=5002
+      - JWT_SECRET_KEY=clave_super_secreta_odontocare_2026
+      - USUARIOS_SERVICE_URL=http://service-usuarios:5001
+    volumes:
+      - citas_data:/app/instance
+    depends_on:
+      - service-usuarios
+    networks:
+      - odontocare-net
+    restart: unless-stopped
+
+volumes:
+  usuarios_data:
+  citas_data:
+
+networks:
+  odontocare-net:
+    driver: bridge
