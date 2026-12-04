@@ -16,6 +16,7 @@ odontocare-project/
 │---- │-------------└── decorators.py     # Decoradores para verificar token y roles (Admin, etc.)   
 │---- ├── 📁instance/  
 │---- │-----└── database.db                   # Base de datos SQLite local (para desarrollo)    
+│---- ├── Dockerfile
  |-----└── app.py                                     # Arranca el servidor  
 │   
 ├── 📁 service-citas/             # Microservicio 2: Gestión Operativa de Citas Médicas  
@@ -31,7 +32,7 @@ odontocare-project/
 │-----├── 📁instance/  
 │-----│-----└── citas.db              # Base de datos SQLite local (aislada del microservicio 1)    
 | -----└── app.py                       # Arranca el servidor  
-│  
+│---- ├── Dockerfile  
 ├── 📁 client-tkinter/            # Cliente Gráfico (Tkinter) + Script de carga inicial  
 │-----├── 📁 assets/                # Imágenes, iconos (opcional)  
 │-----├── 📁 views/                 # Pantallas de la app de escritorio (Login, Admin, Citas)  
