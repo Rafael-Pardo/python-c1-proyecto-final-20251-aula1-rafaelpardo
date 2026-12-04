@@ -15,7 +15,7 @@ odontocare-project/
 │---- │------└── 📁 utils/  
 │---- │-------------└── decorators.py     # Decoradores para verificar token y roles (Admin, etc.)   
 │---- ├── 📁instance/  
-│---- │-----└── database.db                   # Base de datos SQLite local (para desarrollo)  
+│---- │-----└── database.db                   # Base de datos SQLite local (para desarrollo)   
 │
 │---- ├── Dockerfile
  |-----└── app.py                                     # Arranca el servidor  
