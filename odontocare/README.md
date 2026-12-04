@@ -59,19 +59,13 @@ El servicio de citas gestiona la creacion y listado de citas (creacion y listado
 
 Esta aplicacion no necesita instalacion. simplemente con copiar el  contenido del repositorio en un carpeta local.
 
-La ejecucion consiste en arrancar dos terminales, una en el servicio de usuarios y otra en el servicio de citas. Una vez arrancadas estas terminales, se debe arrancar el correspondiente app.py  siguiendo el siguiente ejemplo:
+La ejecucion es simple:
+debemos de tener en marcha DOCKER DESKTOP  y despues ejecutar run.bat que arrancara la aplicacion
 
-Terminal situado en servicio de usuarios:  /service-usuarios/ python app.py
-Terminal situado en servicio de citas: /service-citas/python app.py
+En la primera  vez que se ejecute la aplicacion, base de datos de usuarios estara en blanco (con las tablas creadas pero sin registros)
 
-Esto hara que se arranquen los correspondientes servidores.
-
-Una vez arrancados los servidores, debemos ejecutar client.py desde     📁 client-tkinter/
-
-En la primera en la primera vez que se ejecute la aplicacion, base de datos de usuarios estara en blanco (con las tablas creadas pero sin registros)
-
-Y tendremos que ejecutar TRAS EL ARRANQUE DE LOS SERVIDORES el escript carga_inicial.py que creara el usuario root  en la tabla usuarios (los datos estan contenidos en el fichero datos.csv. Este primer usuario tiene rol de administrador y sera el que pueda iniciar la creacion de nuevos usuarios con los roles: admin, secretario/a, paciente, doctor. A continuacion debemos ejecutar client.py desde     📁 client-tkinter/        
-Los roles admin y secretario/a tendras acceso completo a la ventana principal de service_usuarios por lo tanto veran dos pestañas en esta ventana: ⚙️ Administración (Usuarios/Doctores/Centros/Pacientes)   y                📅 Gestión de Citas.
+Y tendremos que ejecutar desde una terminal el escript carga_inicial.py que creara el usuario root  en la tabla usuarios (los datos estan contenidos en el fichero datos.csv. Este primer usuario tiene rol de administrador y sera el que pueda iniciar la creacion de nuevos usuarios con los roles: admin, secretario/a, paciente, doctor.         
+Los roles admin y secretario/a tendran acceso completo a la ventana principal de service_usuarios por lo tanto veran dos pestañas en esta ventana: ⚙️ Administración (Usuarios/Doctores/Centros/Pacientes)   y  📅 Gestión de Citas.
 Los roles paciente y doctor solo veran la pestaña 📅 Gestión de Citas.
 
 # Imagenes de las vistas:
