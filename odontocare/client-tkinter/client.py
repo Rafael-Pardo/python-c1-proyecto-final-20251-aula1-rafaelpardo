@@ -24,12 +24,12 @@ class OdontoCareApp:
         self.show_login()
 
     def _proyecto_dir(self) -> str:
-        """Devuelve la carpeta raíz del proyecto (un nivel arriba de client-tkinter)."""
+        #Devuelve la carpeta raíz del proyecto (un nivel arriba de client-tkinter).
         base_dir = os.path.dirname(os.path.abspath(__file__))
         return os.path.abspath(os.path.join(base_dir, ".."))
 
     def on_close(self):
-        """Detiene los servicios de Docker Compose y cierra la aplicación."""
+        #Detiene los servicios de Docker Compose y cierra la aplicación.
         try:
             subprocess.run(
                 ["docker", "compose", "down"],
@@ -52,7 +52,7 @@ class OdontoCareApp:
 
     @staticmethod
     def _payload_desde_jwt(token: str) -> dict:
-        """Extrae el payload de un JWT (sin verificar firma, solo para UI/rol en cliente)."""
+        #Extrae el payload de un JWT (sin verificar firma, solo para UI/rol en cliente).
         try:
             partes = (token or "").split(".")
             if len(partes) != 3:
