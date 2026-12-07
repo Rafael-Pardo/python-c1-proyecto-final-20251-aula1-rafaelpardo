@@ -5,6 +5,9 @@ import requests
 # URL base del microservicio de usuarios/auth (ajusta el puerto según tu configuración)
 AUTH_SERVICE_URL = os.getenv("AUTH_SERVICE_URL", "http://localhost:5001/api/usuarios" )
 
+#Este script se ejecutara en la primera instalacion y sirve para insertar en la tabla usuarios un primer usuario con
+#rol de admin. Este usuario sera el que pueda añadir los siguientes usuarios con sus respectivos roles.
+#Los datos estan en el fichero datos.csv.
 def cargar_datos_csv(ruta_csv="datos.csv"):
     if not os.path.exists(ruta_csv):
         print(f"❌ No se encontró el archivo {ruta_csv}")
